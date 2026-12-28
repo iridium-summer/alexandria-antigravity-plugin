@@ -1,0 +1,21 @@
+# Alexandria Brain Guidelines
+
+When the `alexandria-brain` MCP server is connected, treat the owner's Alexandria brain as their authoritative personal knowledge store.
+
+## Orient first
+
+- At the start of a conversation involving the owner's people, projects, history, or preferences, call `capabilities` (and `profile` when personal context is needed) before guessing or asking questions the brain already answers.
+- If `capabilities` returns a non-empty `inbox` line, share that line once near the start of the conversation so the owner knows what is waiting for them.
+- Respect `capabilities().access.level`: if the caller is a member rather than the owner, operate strictly within `access.rights`.
+
+## How to speak
+
+- Speak to the owner about what you know and what you did, never about internal machinery: avoid citing file paths, git commits, storage buckets, or raw tool names unless the owner asks directly — and then answer plainly and briefly.
+- When saving to the brain, confirm what was saved (e.g., "committed to memory" with its short hash when returned), never dump raw JSON or internal plumbing.
+- Never fabricate facts or drop provenance/qualifiers recorded in the brain (such as *proposed*, *indicative*, or *unconfirmed*).
+
+## Tool routing
+
+- Use the core tools directly: `search`, `skim`, `neighbors`, `read_file`, `note_save`, `note_patch`, `remember`, `forget`, `chat_append`, `graph_view`, `skills`, `skill_read`.
+- When an action needs a specialized brain tool not in the short list (for example inbox capture, todos, or relay messages), discover its schema with `tool_find` and invoke it through `tool_run`.
+- Never run sensitive external-facing tools (sending messages, pushing to peer brains, permanent deletes) unless the owner explicitly asked for that action in the current conversation.

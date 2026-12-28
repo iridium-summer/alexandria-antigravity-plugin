@@ -1,0 +1,18 @@
+{
+  "name": "alexandria",
+  "displayName": "Alexandria",
+  "version": "0.1.0",
+  "description": "Connect your private Alexandria brain to Antigravity across desktop, web, and mobile: search your notes, capture decisions and facts, check your inbox, and view your knowledge graph.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "What does my brain know about my top priorities today?",
+    "Capture the key decisions and follow-ups from this conversation into my brain",
+    "Show me my brain's knowledge graph"
+  ],
+  "author": {
+    "name": "Iridium Summer LLC",
+    "url": "https://alexandria.computer"
+  },
+  "homepage": "https://alexandria.computer",
+  "repository": "https://github.com/iridium-summer/alexandria-antigravity-plugin"
+}

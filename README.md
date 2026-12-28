@@ -1,0 +1,29 @@
+# Alexandria for Google Antigravity
+
+Connect your private [Alexandria](https://alexandria.computer) brain to Google Antigravity across desktop, web, CLI, and **Antigravity Mobile (Remote Agents)**.
+
+## What this plugin provides
+
+- **Hosted MCP connection (`alexandria-brain`):** Connects to `https://mcp.alexandria.computer` over Streamable HTTP with OAuth 2.1 + PKCE. During sign-in with your Alexandria account and passkey, you choose which brain to connect; the connection is isolated to that single brain and can be revoked anytime under **Connected apps** on your Alexandria account page.
+- **Brain guidelines (`rules/AGENTS.md`):** Keeps the agent grounded in your brain's facts, qualifiers, and inbox notices without narrating internal plumbing.
+- **Skills:**
+  - `brain-recall` — search, skim, follow links, and read primary notes from your brain.
+  - `brain-capture` — save facts, patch or create notes, capture to your inbox, and forget lines safely.
+  - `brain-graph` — render your interactive knowledge graph inline via Alexandria's MCP App.
+
+## Requirements
+
+- An [Alexandria](https://alexandria.computer) account with a brain whose hosted copy is enabled (encrypted-only brains stay local to your Mac and are not reachable from cloud Remote Agents).
+
+## Local validation and testing
+
+```bash
+agy plugin validate --strict .
+agy plugin install .
+```
+
+## Privacy and security
+
+- Public OAuth 2.1 client using PKCE (`S256`); no credentials or secrets are stored in this plugin.
+- Every token is scoped to the single brain you approve on `brain.alexandria.computer/connect` and verified independently by both Alexandria's front door and your brain's container.
+- Conversations inside Antigravity are governed by Google's terms; see [alexandria.computer/security](https://alexandria.computer/security) and [alexandria.computer/privacy](https://alexandria.computer/privacy).
