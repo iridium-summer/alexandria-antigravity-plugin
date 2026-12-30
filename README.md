@@ -25,5 +25,5 @@ agy plugin install .
 ## Privacy and security
 
 - Public OAuth 2.1 client using PKCE (`S256`); no credentials or secrets are stored in this plugin.
-- Every token is scoped to the single brain you approve on `brain.alexandria.computer/connect` and verified independently by both Alexandria's front door and your brain's container.
+- Every token is scoped to the single brain you approve on `id.alexandria.computer/connect` and verified independently by both Alexandria's front door and your brain's container.
 - Conversations inside Antigravity are governed by Google's terms; see [alexandria.computer/security](https://alexandria.computer/security) and [alexandria.computer/privacy](https://alexandria.computer/privacy).
