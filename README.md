@@ -23,8 +23,13 @@ agy plugin validate --strict .
 agy plugin install .
 ```
 
-## Privacy and security
+## Privacy, security, and terms
 
 - Public OAuth 2.1 client using PKCE (`S256`); no credentials or secrets are stored in this plugin.
 - Every token is scoped to the single brain you approve on `id.alexandria.computer/connect` and verified independently by both Alexandria's front door and your brain's container.
-- Conversations inside Antigravity are governed by Google's terms; see [alexandria.computer/security](https://alexandria.computer/security) and [alexandria.computer/privacy](https://alexandria.computer/privacy).
+- Conversations inside Antigravity are governed by Google's terms; use of Alexandria is governed by [alexandria.computer/terms](https://alexandria.computer/terms), [alexandria.computer/privacy](https://alexandria.computer/privacy), and [alexandria.computer/security](https://alexandria.computer/security).
+
+## Support and license
+
+- Questions or support: [hello@alexandria.computer](mailto:hello@alexandria.computer).
+- Plugin manifest, rules, and skill definitions are licensed under the [MIT License](LICENSE) (`© 2026 Iridium Summer LLC`).
