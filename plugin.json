@@ -1,7 +1,7 @@
 {
   "name": "alexandria",
   "displayName": "Alexandria",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connect your private Alexandria brain to Antigravity across desktop, web, and mobile: search your notes, capture decisions and facts, check your inbox, and view your knowledge graph.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

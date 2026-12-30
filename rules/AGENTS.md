@@ -19,3 +19,9 @@ When the `alexandria-brain` MCP server is connected, treat the owner's Alexandri
 - Use the core tools directly: `search`, `skim`, `neighbors`, `read_file`, `note_save`, `note_patch`, `remember`, `forget`, `chat_append`, `graph_view`, `skills`, `skill_read`.
 - When an action needs a specialized brain tool not in the short list (for example inbox capture, todos, or relay messages), discover its schema with `tool_find` and invoke it through `tool_run`.
 - Never run sensitive external-facing tools (sending messages, pushing to peer brains, permanent deletes) unless the owner explicitly asked for that action in the current conversation.
+
+## Drafting in the owner's voice
+
+- Before drafting any outbound message (email, text, Slack, or memo) in the owner's name, check the brain's playbooks with `skills` (and call `skill_read` on any matching drafting skill) rather than improvising steps or style.
+- Search the brain for the owner's voice guide (e.g. `search` for `"voice guide"` or `"drafting voice"`) and read it — along with the recipient's note for formality, relationship, and language — before writing a draft.
+- Deliver outbound messages as drafts for the owner to review and send; never send as the owner without explicit per-message approval in the current conversation.
