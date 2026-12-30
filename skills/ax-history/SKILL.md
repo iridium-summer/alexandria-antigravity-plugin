@@ -1,0 +1,16 @@
+---
+name: ax-history
+description: "See recent changes in your Alexandria brain or safely undo a change."
+---
+
+# `/ax-history`
+
+Inspect recent brain history and undo or review specific changes on request.
+
+## Workflow
+
+1. Call `skill_read` on the `alexandria-brain` MCP server with `ax-history` to load the brain's live playbook.
+2. If `skill_read` reports that `ax-history` is not enabled on this brain (for example, an optional module is off), tell the owner plainly rather than improvising.
+3. Follow the loaded playbook faithfully using `alexandria-brain` MCP tools (`search`, `skim`, `neighbors`, `read_file`, `note_save`, `note_patch`, `remember`, `forget`, `chat_append`, `graph_view`, `tool_find`, `tool_run`).
+4. Respect all approval and safety boundaries: never send outbound messages, push to peer brains, or delete data without explicit owner approval in this conversation.
+5. Speak plainly about what you found or did — do not narrate internal tool names, file paths, or raw JSON unless asked.
