@@ -10,7 +10,7 @@ Connect your private [Alexandria](https://alexandria.computer) brain to Google A
   - `brain-recall` — search, skim, follow links, and read primary notes from your brain.
   - `brain-capture` — save facts, patch or create notes, capture to your inbox, and forget lines safely.
   - `brain-graph` — render your interactive knowledge graph inline via Alexandria's MCP App.
-  - **`/ax-*` slash-command playbooks (16):** `ax-artifacts`, `ax-capabilities`, `ax-capture`, `ax-daily-plan`, `ax-daily-progress`, `ax-federation`, `ax-gdocs`, `ax-graph`, `ax-health`, `ax-history`, `ax-inbox`, `ax-ingestion`, `ax-learn`, `ax-pair-with-brain`, `ax-query`, `ax-settings` — lightweight wrappers that load the live playbook from your connected brain via `skill_read` so `/ax-*` commands stay current across Desktop, Web, CLI, and Mobile.
+  - **`/ax-*` slash-command playbooks (17):** `ax-artifacts`, `ax-capabilities`, `ax-capture`, `ax-daily-plan`, `ax-daily-progress`, `ax-federation`, `ax-files`, `ax-gdocs`, `ax-graph`, `ax-health`, `ax-history`, `ax-inbox`, `ax-ingestion`, `ax-learn`, `ax-pair-with-brain`, `ax-query`, `ax-settings` — lightweight wrappers that load the live playbook from your connected brain via `skill_read` so `/ax-*` commands stay current across Desktop, Web, CLI, and Mobile.
 
 ## Requirements
 
