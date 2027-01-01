@@ -2,11 +2,11 @@
   "name": "alexandria",
   "displayName": "Alexandria",
   "version": "0.4.0",
-  "description": "Connect your private Alexandria brain to Antigravity across desktop, web, and mobile: search your notes, capture decisions and facts, manage Brain Drive files and file cards, check your inbox, and view your knowledge graph.",
+  "description": "Alexandria is the agent operating system for knowledge work: plain-text notes on your computer that Claude, ChatGPT, and Antigravity read and update through MCP.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "What does my brain know about my top priorities today?",
-    "Capture the key decisions and follow-ups from this conversation into my brain",
+    "Brief me on my top priorities, pending inbox items, and key people today",
+    "Draft a reply in my voice based on what my brain knows about this thread",
     "Show me my brain's knowledge graph"
   ],
   "author": {
