@@ -1,0 +1,58 @@
+name: Validate Plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate manifest, skills, agents, and secret hygiene
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          plugin = json.loads((root / "plugin.json").read_text(encoding="utf-8"))
+          for key in ("name", "displayName", "version", "description", "logo", "author", "homepage", "repository"):
+              assert plugin.get(key), f"plugin.json missing {key}"
+          assert (root / plugin["logo"]).is_file(), f"logo missing: {plugin['logo']}"
+
+          mcp = json.loads((root / "mcp_config.json").read_text(encoding="utf-8"))
+          servers = mcp.get("mcpServers") or {}
+          assert "alexandria-brain" in servers, "mcp_config.json missing alexandria-brain"
+          url = servers["alexandria-brain"].get("url", "")
+          assert url == "https://mcp.alexandria.computer", f"unexpected MCP url: {url}"
+          assert "headers" not in servers["alexandria-brain"], "no static auth headers in public plugin"
+
+          skill_files = sorted(root.glob("skills/*/SKILL.md"))
+          assert skill_files, "no skills found"
+          for sf in skill_files:
+              text = sf.read_text(encoding="utf-8")
+              assert text.startswith("---\n"), f"{sf} missing YAML frontmatter"
+              m = re.search(r"(?m)^name:\s*(\S+)", text)
+              assert m and m.group(1) == sf.parent.name, f"{sf} frontmatter name mismatch"
+              assert re.search(r"(?m)^description:\s*\S", text), f"{sf} missing description"
+
+          for af in sorted(root.glob("agents/*.md")):
+              text = af.read_text(encoding="utf-8")
+              assert text.startswith("---\n"), f"{af} missing YAML frontmatter"
+              m = re.search(r"(?m)^name:\s*(\S+)", text)
+              assert m and m.group(1) == af.stem, f"{af} frontmatter name mismatch"
+              assert re.search(r"(?m)^description:\s*\S", text), f"{af} missing description"
+
+          secret_re = re.compile(r"(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|art1_[A-Za-z0-9]{12,}|ak1_[A-Za-z0-9]{12,})")
+          for p in root.rglob("*"):
+              if ".git" in p.parts or not p.is_file():
+                  continue
+              raw = p.read_text(encoding="utf-8", errors="ignore")
+              assert not secret_re.search(raw), f"possible secret in {p}"
+
+          print(f"OK: {len(skill_files)} skills, {len(list(root.glob('agents/*.md')))} agents, 0 errors")
+          PY
